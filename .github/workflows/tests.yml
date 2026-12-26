@@ -32,7 +32,17 @@ jobs:
           node-version: '22'
 
       - name: Setup Application
-        run: composer setup
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          cp .env.example .env
+          php artisan key:generate
 
-      - name: Run CI Checks
-        run: composer ci:check
+      - name: Build Assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run Tests
+        run: |
+          vendor/bin/pint --test
+          php artisan test --compact
