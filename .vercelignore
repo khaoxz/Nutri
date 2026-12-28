@@ -26,6 +26,9 @@
 /storage/framework/testing/*
 /storage/pail/*
 /public/hot
+# Laravel entra por api/index.php; si public/index.php se publica, Vercel lo
+# sirve como archivo estático en "/" (muestra el código) antes del rewrite.
+/public/index.php
 /public/storage
 /public/fonts-manifest.dev.json
 /database/database.sqlite
